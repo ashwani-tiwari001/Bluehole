@@ -1,0 +1,12 @@
+# Jekyll config for GitHub Pages
+# Tells GitHub to serve the site from the root directory
+
+# Site settings
+title: Sahara Sands
+description: Premium Sand Supply — Construction, Industrial & Landscaping
+url: ""
+
+# Exclude files from the built site
+exclude:
+  - README.md
+  - "*.sh"

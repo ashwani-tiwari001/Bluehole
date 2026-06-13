@@ -1,0 +1,96 @@
+/* ─────────────────────────────────────────────
+   SAHARA SANDS — Animations
+   ───────────────────────────────────────────── */
+
+/* ── Scroll-reveal base ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children inside grid/row containers */
+.products-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
+.products-grid .reveal:nth-child(3) { transition-delay: 0.2s; }
+.products-grid .reveal:nth-child(4) { transition-delay: 0.3s; }
+
+.why-grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+.why-grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+.why-grid .reveal:nth-child(4) { transition-delay: 0.24s; }
+.why-grid .reveal:nth-child(5) { transition-delay: 0.32s; }
+.why-grid .reveal:nth-child(6) { transition-delay: 0.40s; }
+
+.testimonials-grid .reveal:nth-child(2) { transition-delay: 0.12s; }
+.testimonials-grid .reveal:nth-child(3) { transition-delay: 0.24s; }
+
+.process-track .reveal:nth-child(3) { transition-delay: 0.1s; }
+.process-track .reveal:nth-child(5) { transition-delay: 0.2s; }
+.process-track .reveal:nth-child(7) { transition-delay: 0.3s; }
+
+/* ── Respect reduced-motion preference ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Hero dune pulse animation ── */
+@keyframes dune-drift {
+  0%   { transform: scaleX(1) translateX(0); }
+  50%  { transform: scaleX(1.04) translateX(-12px); }
+  100% { transform: scaleX(1) translateX(0); }
+}
+
+.hero-dunes svg path:first-child {
+  animation: dune-drift 8s ease-in-out infinite;
+}
+.hero-dunes svg path:last-child {
+  animation: dune-drift 11s ease-in-out infinite reverse;
+}
+
+/* ── Hamburger → X transform ── */
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Stat counter pulse on load ── */
+@keyframes stat-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-stats.visible .stat:nth-child(1) { animation: stat-in 0.5s 0.2s both; }
+.hero-stats.visible .stat:nth-child(3) { animation: stat-in 0.5s 0.4s both; }
+.hero-stats.visible .stat:nth-child(5) { animation: stat-in 0.5s 0.6s both; }
+
+/* ── Card hover shine ── */
+.product-card { overflow: hidden; }
+.product-card::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(105deg, transparent 40%, rgba(194,154,108,0.06) 50%, transparent 60%);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+.product-card { position: relative; }
+.product-card:hover::after { left: 120%; }
